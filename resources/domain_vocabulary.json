@@ -1,0 +1,70 @@
+{
+  "incident_types": [
+    "collision",
+    "theft",
+    "fire",
+    "flood",
+    "vandalism",
+    "hit_and_run"
+  ],
+  "damage_areas": [
+    "front_bumper",
+    "rear_bumper",
+    "left_side",
+    "right_side",
+    "windshield",
+    "underbody",
+    "engine",
+    "interior",
+    "roof",
+    "suspension",
+    "wheels_and_tires",
+    "quarter_panels",
+    "side_mirrors",
+    "headlights_taillights",
+    "exhaust_system",
+    "chassis_frame"
+  ],
+  "document_types": [
+    "FIR",
+    "police_report",
+    "spot_photos",
+    "repair_estimate",
+    "driving_license",
+    "kyc_docs",
+    "registration_certificate_rc",
+    "cctv_footage",
+    "witness_statement",
+    "medical_report_injuries",
+    "noc_from_financier",
+    "claim_form_signed",
+    "salvage_abandonment_letter"
+  ],
+  "coverage_flags": [
+    "policy_active",
+    "own_damage",
+    "third_party_liability",
+    "zero_dep_addon",
+    "consumables_cover",
+    "engine_protect_addon",
+    "return_to_invoice_addon",
+    "roadside_assistance_addon",
+    "ncb_protect_addon",
+    "key_replacement_addon",
+    "daily_allowance_addon",
+    "passenger_medical_cover"
+  ],
+  "road_types": [
+    "urban",
+    "expressway",
+    "one_way",
+    "residential",
+    "unpaved",
+    "highway",
+    "intersection_or_junction",
+    "parking_lot",
+    "bridge_or_flyover",
+    "rural_country_road",
+    "private_property"
+  ]
+}

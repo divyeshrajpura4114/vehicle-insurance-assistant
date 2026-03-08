@@ -1,0 +1,26 @@
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+
+*.pyc
+*.py[cod]
+
+.env
+.venv
+env/
+venv/
+
+etc/
+org/etc/
+
+data/
+exp/
+logs/
+

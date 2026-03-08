@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vehicle Insurance Claim State",
+  "description": "Comprehensive state object for tracking vehicle insurance claim interviews, enabling parallel state fusion and dynamic retrieval.",
+  "type": "object",
+  "properties": {
+    "category": {
+      "description": "The primary cause of loss. Used as the root trigger for the questioning tree (e.g., 'theft' triggers police report questions, 'flood' triggers engine damage questions).",
+      "type": ["string", "null"],
+      "enum": [
+        "collision", "theft", "fire", "flood", "vandalism", "hit_and_run", 
+        "animal_strike", "falling_object", "glass_breakage_only", 
+        "malicious_damage", "riot_or_strike_damage", 
+        "natural_disaster_earthquake", "natural_disaster_storm_hail", null
+      ]
+    },
+    "loss_datetime": {
+      "description": "The specific timestamp when the incident occurred. Critical for checking 'Policy Active' status and fraud detection (Priority 2).",
+      "type": ["string", "null"]
+    },
+    "loss_location": {
+      "description": "Geographical and environmental context of the accident site.",
+      "type": ["object", "null"],
+      "properties": {
+        "city": { 
+          "description": "The city or town where the incident took place.",
+          "type": ["string", "null"] 
+        },
+        "road_type": {
+          "description": "Type of road or property. Helps validate the logic of the accident (e.g., high speed on highways vs. low speed in parking lots).",
+          "type": ["string", "null"],
+          "enum": [
+            "urban", "expressway", "one_way", "residential", "unpaved", 
+            "highway", "intersection_or_junction", "parking_lot", 
+            "bridge_or_flyover", "rural_country_road", "private_property", null
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "description": "Identifying details of the insured vehicle involved in the claim.",
+      "type": ["object", "null"],
+      "properties": {
+        "make": { "description": "Manufacturer name (e.g., Maruti, Toyota).", "type": ["string", "null"] },
+        "model": { "description": "Specific model name (e.g., Baleno, Camry).", "type": ["string", "null"] },
+        "year": { "description": "Manufacturing year. Used to calculate depreciation and settlement value.", "type": ["integer", "null"] }
+      }
+    },
+    "drivable": {
+      "description": "Safety indicator: Is the vehicle in a state where it can be legally and safely driven? If 'false', triggers Priority 5 Towing workflows.",
+      "type": ["boolean", "null"]
+    },
+    "damage_areas": {
+      "description": "A list of all physical sections of the vehicle that sustained damage. Used for repair estimation and cross-verifying incident descriptions.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "front_bumper", "rear_bumper", "left_side", "right_side", 
+          "windshield", "underbody", "engine", "interior", "roof", 
+          "suspension", "wheels_and_tires", "quarter_panels", 
+          "side_mirrors", "headlights_taillights", "exhaust_system", 
+          "chassis_frame"
+        ]
+      }
+    },
+    "third_party_involved": {
+      "description": "Flag indicating if other people, vehicles, or property were impacted. Triggers high-priority legal and liability questions.",
+      "type": ["boolean", "null"]
+    },
+    "third_party_vehicle_id": {
+      "description": "Registration number or license plate of the other vehicle involved in the collision.",
+      "type": ["string", "null"]
+    },
+    "police_report_filed": {
+      "description": "Indicates if official authorities were notified. Mandatory for 'theft' and 'third-party liability' claims (Priority 1).",
+      "type": ["boolean", "null"]
+    },
+    "documents_available": {
+      "description": "A checklist of digital or physical evidence the claimant currently possesses, required before claim finalization.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "FIR", "police_report", "spot_photos", "repair_estimate", 
+          "driving_license", "kyc_docs", "registration_certificate_rc", 
+          "cctv_or_dashcam_footage", "witness_statement", 
+          "medical_report_injuries", "noc_from_financier", 
+          "claim_form_signed", "salvage_abandonment_letter"
+        ]
+      }
+    },
+    "coverage_flags": {
+      "description": "Policy-level attributes determined by the initial check. Dictates which expenses are covered (e.g., 'zero_dep_addon' means no depreciation costs for the user).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "policy_active", "own_damage", "third_party_liability", 
+          "zero_dep_addon", "consumables_cover", "engine_protect_addon", 
+          "return_to_invoice_addon", "roadside_assistance_addon", 
+          "ncb_protect_addon", "key_replacement_addon", 
+          "daily_allowance_addon", "passenger_medical_cover"
+        ]
+      }
+    },
+    "already_extracted_categories": {
+      "description": "A metadata log of keys/topics already populated. The Retriever uses this to filter out redundant questions.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "answered_question_ids": {
+      "description": "The unique identifiers of all questions already asked to the user, ensuring the agent never repeats itself.",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": [
+    "already_extracted_categories",
+    "answered_question_ids"
+  ]
+}
